@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treetop Tag</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="lobby.js"></script>
+</head>
+<body>
+<a-scene renderer="antialias: true; highRefreshRate: true"
+         background="color: #8fd3ff"
+         fog="type: linear; color: #bfe8ff; near: 30; far: 90">
+
+  <!-- PLAYER: rig = body, head = camera, two hands -->
+  <a-entity id="rig" position="0 0 5" temp-move wasd-controls="acceleration: 40">
+    <a-entity id="head" camera look-controls position="0 1.6 0"></a-entity>
+    <a-entity id="leftHand" oculus-touch-controls="hand: left"></a-entity>
+    <a-entity id="rightHand" oculus-touch-controls="hand: right"></a-entity>
+  </a-entity>
+
+  <!-- LIGHTS -->
+  <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
+  <a-light type="directional" color="#fff4d6" intensity="0.9" position="-5 12 5"></a-light>
+
+  <!-- GROUND: big grass circle + lighter hangout plaza -->
+  <a-circle rotation="-90 0 0" radius="22" color="#5fbf4a" segments="48"></a-circle>
+  <a-circle rotation="-90 0 0" position="0 0.02 0" radius="8" color="#9be26d" segments="48"></a-circle>
+  <a-ring rotation="-90 0 0" position="0 0.03 0" radius-inner="7.6" radius-outer="8" color="#f4e2a1" segments-theta="48"></a-ring>
+
+  <!-- BOUNDARY WALL (stone ring around the lobby) -->
+  <a-cylinder position="0 1.5 0" radius="22" height="3" open-ended="true"
+              segments-radial="48" material="color: #8a8f98; side: back"></a-cylinder>
+
+  <!-- LOBBY COMPUTER (menus come in Stage 2) -->
+  <a-entity id="computer" position="0 0 -9">
+    <a-box position="0 0.5 0" width="2.4" height="1" depth="1" color="#6b4a2f"></a-box>
+    <a-box position="0 1.05 0.15" width="1" height="0.06" depth="0.35" color="#333"></a-box>
+    <a-box position="0 1.2 -0.2" width="0.3" height="0.3" depth="0.15" color="#222"></a-box>
+    <a-box position="0 1.95 -0.2" width="2.1" height="1.25" depth="0.1" color="#222"></a-box>
+    <a-plane position="0 1.95 -0.14" width="1.9" height="1.05" color="#0b2a4a"></a-plane>
+    <a-text value="LOBBY COMPUTER" align="center" position="0 2.25 -0.13" width="3" color="#7CFFB2"></a-text>
+    <a-text value="ROOM  NAME  COLOR  TURN" align="center" position="0 1.95 -0.13" width="2.6" color="#ffffff"></a-text>
+    <a-text value="(coming in Stage 2)" align="center" position="0 1.6 -0.13" width="2" color="#9ad0ff"></a-text>
+  </a-entity>
+
+  <!-- PLAYERS BOARD (left side, faces the center) -->
+  <a-entity id="board" position="-10 0 -4" rotation="0 68 0">
+    <a-box position="-1.6 1 0" width="0.15" height="2" depth="0.15" color="#6b4a2f"></a-box>
+    <a-box position="1.6 1 0" width="0.15" height="2" depth="0.15" color="#6b4a2f"></a-box>
+    <a-box position="0 2.2 0" width="3.8" height="2" depth="0.1" color="#3b2a1a"></a-box>
+    <a-plane position="0 2.2 0.06" width="3.5" height="1.8" color="#1f5f3a"></a-plane>
+    <a-text value="PLAYERS IN LOBBY" align="center" position="0 2.85 0.08" width="3.2" color="#ffe066"></a-text>
+    <a-text value="1. You" align="center" position="0 2.35 0.08" width="2.6" color="#ffffff"></a-text>
+    <a-text value="(live list in Stage 5)" align="center" position="0 1.7 0.08" width="2" color="#b8f5c8"></a-text>
+  </a-entity>
+
+  <!-- FOREST PORTAL (right side, faces the center) -->
+  <a-entity id="portal" position="10 0 -4" rotation="0 -68 0">
+    <a-torus position="0 2 0" radius="1.6" radius-tubular="0.18" color="#ffb300"
+             segments-radial="12" segments-tubular="32"></a-torus>
+    <a-circle position="0 2 0" radius="1.45" color="#3bff9d" material="transparent: true; opacity: 0.5"
+              animation="property: material.opacity; from: 0.3; to: 0.75; dir: alternate; loop: true; dur: 1200"></a-circle>
+    <a-text value="FOREST" align="center" position="0 4.1 0" width="6" color="#ffffff"></a-text>
+    <a-text value="(opens in Stage 3)" align="center" position="0 3.6 0" width="3" color="#ffe066"></a-text>
+  </a-entity>
+
+  <!-- Trees, rocks and flowers are added by lobby.js -->
+</a-scene>
+</body>
+</html>
