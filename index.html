@@ -7,6 +7,7 @@
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <script src="lobby.js"></script>
   <script src="computer.js"></script>
+  <script src="forest.js"></script>
 </head>
 <body>
 <a-scene renderer="antialias: true; highRefreshRate: true"
@@ -14,9 +15,9 @@
          fog="type: linear; color: #bfe8ff; near: 30; far: 90"
          cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
-  <!-- PLAYER: rig = body, head = camera, two hands (hands now have pointer lasers) -->
-  <a-entity id="rig" position="0 0 5" temp-move wasd-controls="acceleration: 40">
-    <a-entity id="head" camera look-controls position="0 1.6 0"></a-entity>
+  <!-- PLAYER: rig = body, head = camera, two hands (hands have pointer lasers) -->
+  <a-entity id="rig" position="0 0 5" temp-move>
+    <a-entity id="head" camera="far: 120" look-controls position="0 1.6 0"></a-entity>
     <a-entity id="leftHand" oculus-touch-controls="hand: left"
               raycaster="objects: .clickable; far: 8; showLine: true; interval: 50"
               cursor="downEvents: triggerdown; upEvents: triggerup"></a-entity>
@@ -28,6 +29,8 @@
   <!-- LIGHTS -->
   <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
   <a-light type="directional" color="#fff4d6" intensity="0.9" position="-5 12 5"></a-light>
+
+  <!-- ===================== LOBBY ===================== -->
 
   <!-- GROUND: big grass circle + lighter hangout plaza -->
   <a-circle rotation="-90 0 0" radius="22" color="#5fbf4a" segments="48"></a-circle>
@@ -56,17 +59,34 @@
     <a-text value="(live list in Stage 5)" align="center" position="0 1.7 0.08" width="2" color="#b8f5c8"></a-text>
   </a-entity>
 
-  <!-- FOREST PORTAL (right side, faces the center) -->
-  <a-entity id="portal" position="10 0 -4" rotation="0 -68 0">
+  <!-- FOREST PORTAL (right side, faces the center). Walk into it! -->
+  <a-entity id="portal" position="10 0 -4" rotation="0 -68 0" portal-gate="to: forest">
     <a-torus position="0 2 0" radius="1.6" radius-tubular="0.18" color="#ffb300"
              segments-radial="12" segments-tubular="32"></a-torus>
-    <a-circle position="0 2 0" radius="1.45" color="#3bff9d" material="transparent: true; opacity: 0.5"
+    <a-circle position="0 2 0" radius="1.45" color="#3bff9d"
+              material="transparent: true; opacity: 0.5; side: double"
               animation="property: material.opacity; from: 0.3; to: 0.75; dir: alternate; loop: true; dur: 1200"></a-circle>
     <a-text value="FOREST" align="center" position="0 4.1 0" width="6" color="#ffffff"></a-text>
-    <a-text value="(opens in Stage 3)" align="center" position="0 3.6 0" width="3" color="#ffe066"></a-text>
+    <a-text value="Walk in to play!" align="center" position="0 3.6 0" width="3" color="#ffe066"></a-text>
   </a-entity>
 
-  <!-- Trees, rocks and flowers are added by lobby.js -->
+  <!-- Lobby trees, rocks and flowers are added by lobby.js -->
+
+  <!-- ===================== FOREST (far away from the lobby) ===================== -->
+  <a-entity id="forest" position="200 0 0" forest-world>
+
+    <!-- PORTAL BACK TO THE LOBBY -->
+    <a-entity id="forestPortal" position="0 0 -8" portal-gate="to: lobby">
+      <a-torus position="0 2 0" radius="1.6" radius-tubular="0.18" color="#ff6fb5"
+               segments-radial="12" segments-tubular="32"></a-torus>
+      <a-circle position="0 2 0" radius="1.45" color="#9d6bff"
+                material="transparent: true; opacity: 0.5; side: double"
+                animation="property: material.opacity; from: 0.3; to: 0.75; dir: alternate; loop: true; dur: 1200"></a-circle>
+      <a-text value="LOBBY" align="center" position="0 4.1 0" width="6" color="#ffffff"></a-text>
+      <a-text value="Walk in to go back" align="center" position="0 3.6 0" width="3" color="#ffe066"></a-text>
+    </a-entity>
+
+  </a-entity>
 </a-scene>
 </body>
 </html>
