@@ -23,8 +23,8 @@
       '<h1 style="font-size:48px;margin:0 0 16px">Gorlas</h1>' +
       '<p style="font-size:22px;max-width:480px">Gorlas is a VR-only game.<br>' +
       'Open this page in the Meta Quest browser to play!</p>' +
-      '<button id="devOpen" style="margin-top:40px;background:none;border:1px solid #3b6b4f;' +
-      'color:#6fa588;padding:6px 14px;border-radius:6px;font-size:14px;cursor:pointer">' +
+      '<button id="devOpen" style="margin-top:40px;background:#2fb36b;border:none;' +
+      'color:#fff;padding:12px 24px;border-radius:8px;font-size:20px;cursor:pointer">' +
       'Developer access</button>' +
       '<div id="devBox" style="display:none;margin-top:40px">' +
       '<input id="devInput" type="password" placeholder="Developer code" autocomplete="off" ' +
