@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Treetop Tag</title>
+  <title>Gorlas</title>
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
   <script src="lobby.js"></script>
+  <script src="computer.js"></script>
 </head>
 <body>
 <a-scene renderer="antialias: true; highRefreshRate: true"
          background="color: #8fd3ff"
-         fog="type: linear; color: #bfe8ff; near: 30; far: 90">
+         fog="type: linear; color: #bfe8ff; near: 30; far: 90"
+         cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
-  <!-- PLAYER: rig = body, head = camera, two hands -->
+  <!-- PLAYER: rig = body, head = camera, two hands (hands now have pointer lasers) -->
   <a-entity id="rig" position="0 0 5" temp-move wasd-controls="acceleration: 40">
     <a-entity id="head" camera look-controls position="0 1.6 0"></a-entity>
-    <a-entity id="leftHand" oculus-touch-controls="hand: left"></a-entity>
-    <a-entity id="rightHand" oculus-touch-controls="hand: right"></a-entity>
+    <a-entity id="leftHand" oculus-touch-controls="hand: left"
+              raycaster="objects: .clickable; far: 8; showLine: true; interval: 50"
+              cursor="downEvents: triggerdown; upEvents: triggerup"></a-entity>
+    <a-entity id="rightHand" oculus-touch-controls="hand: right"
+              raycaster="objects: .clickable; far: 8; showLine: true; interval: 50"
+              cursor="downEvents: triggerdown; upEvents: triggerup"></a-entity>
   </a-entity>
 
   <!-- LIGHTS -->
@@ -32,16 +38,11 @@
   <a-cylinder position="0 1.5 0" radius="22" height="3" open-ended="true"
               segments-radial="48" material="color: #8a8f98; side: back"></a-cylinder>
 
-  <!-- LOBBY COMPUTER (menus come in Stage 2) -->
-  <a-entity id="computer" position="0 0 -9">
-    <a-box position="0 0.5 0" width="2.4" height="1" depth="1" color="#6b4a2f"></a-box>
-    <a-box position="0 1.05 0.15" width="1" height="0.06" depth="0.35" color="#333"></a-box>
-    <a-box position="0 1.2 -0.2" width="0.3" height="0.3" depth="0.15" color="#222"></a-box>
-    <a-box position="0 1.95 -0.2" width="2.1" height="1.25" depth="0.1" color="#222"></a-box>
-    <a-plane position="0 1.95 -0.14" width="1.9" height="1.05" color="#0b2a4a"></a-plane>
-    <a-text value="LOBBY COMPUTER" align="center" position="0 2.25 -0.13" width="3" color="#7CFFB2"></a-text>
-    <a-text value="ROOM  NAME  COLOR  TURN" align="center" position="0 1.95 -0.13" width="2.6" color="#ffffff"></a-text>
-    <a-text value="(coming in Stage 2)" align="center" position="0 1.6 -0.13" width="2" color="#9ad0ff"></a-text>
+  <!-- LOBBY COMPUTER: desk + monitor frame. The screen itself is built by computer.js -->
+  <a-entity id="computer" position="0 0 -9" lobby-computer>
+    <a-box position="0 0.35 0" width="3.4" height="0.7" depth="1" color="#6b4a2f"></a-box>
+    <a-box position="0 0.72 0.3" width="1.4" height="0.05" depth="0.4" color="#333333"></a-box>
+    <a-box position="0 1.8 -0.2" width="3.5" height="2.1" depth="0.1" color="#222222"></a-box>
   </a-entity>
 
   <!-- PLAYERS BOARD (left side, faces the center) -->
