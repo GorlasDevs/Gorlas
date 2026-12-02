@@ -4,6 +4,41 @@
   var COLORS = ['#ff4d4d', '#ff9f1a', '#ffd93b', '#58d36a', '#2fbf9b', '#2d9bf0',
                 '#4d4dff', '#a855f7', '#ff5ea8', '#8b5a2b', '#ffffff', '#4a4a4a'];
 
+    // ---------- BLOCKED NAMES ----------
+  // Add your own words to either list (lowercase, in quotes, with a comma after each).
+  // BLOCKED_ANYWHERE: blocked if the word appears anywhere inside a name.
+  var BLOCKED_ANYWHERE = ['fuck', 'shit', 'bitch', 'cunt', 'whore', 'slut', 'nazi', 'hitler',
+                          'porn', 'dick', 'penis', 'vagina', 'pussy', 'kkk', 'nigga', 'nigger', 'faggot', 'fag'];
+  // BLOCKED_EXACT: only blocked when it is the whole name (so CLASS and HELLO are fine).
+  var BLOCKED_EXACT = ['ass', 'damn', 'hell', 'sex', 'tit', 'tits', 'boob', 'boobs', 'butt',
+                       'poop', 'crap', 'piss', 'anus', 'cock', 'rape'];
+
+  // Turns "5H1T" into "shit" and drops anything that isn't a letter
+  function cleanName(name, stripEndDigits) {
+    var s = String(name).toLowerCase();
+    if (stripEndDigits) s = s.replace(/[0-9]+$/, '');
+    var map = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '$': 's', '@': 'a' };
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (map[ch]) out += map[ch];
+      else if (ch >= 'a' && ch <= 'z') out += ch;
+    }
+    return out;
+  }
+  function squash(s) { return s.replace(/(.)\1+/g, '$1'); }   // "shiiit" -> "shit"
+
+  function isBlocked(name) {
+    var full = cleanName(name, false), stripped = cleanName(name, true), i;
+    if (!full) return false;
+    if (BLOCKED_EXACT.indexOf(full) >= 0 || BLOCKED_EXACT.indexOf(stripped) >= 0) return true;
+    var sq = squash(full);
+    for (i = 0; i < BLOCKED_ANYWHERE.length; i++) {
+      var w = BLOCKED_ANYWHERE[i];
+      if (full.indexOf(w) >= 0 || sq.indexOf(squash(w)) >= 0) return true;
+    }
+    return false;
+  }
   function makeCode() {
     var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ', c = '';
     for (var i = 0; i < 4; i++) c += letters.charAt(Math.floor(Math.random() * letters.length));
